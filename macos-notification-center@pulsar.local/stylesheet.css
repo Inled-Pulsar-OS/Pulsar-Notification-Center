@@ -203,14 +203,17 @@
 
 /* 4. Notifications */
 .mac-nc-notif-card {
-    padding: 10px 22px;
-    border-radius: 32.5px;
+    padding: 12px 20px 14px 20px !important;
+    border-radius: 20px !important;
     background-color: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.20);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-    width: 350px;
-    min-width: 350px;
-    max-width: 350px;
+    width: 350px !important;
+    min-width: 350px !important;
+    max-width: 350px !important;
+    height: auto !important;
+    min-height: 58px !important;
+    max-height: none !important;
     color: #ffffff;
 }
 
@@ -218,7 +221,11 @@
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    border-radius: 32.5px !important;
+    border-radius: 20px !important;
+    height: auto !important;
+    min-height: 58px !important;
+    max-height: none !important;
+    padding: 12px 20px 14px 20px !important;
 }
 
 .mac-nc-notif-card:hover {
@@ -228,9 +235,12 @@
 
 .mac-nc-notif-box {
     spacing: 3px;
-    width: 306px;
-    min-width: 306px;
-    max-width: 306px;
+    width: 310px;
+    min-width: 310px;
+    max-width: 310px;
+    height: auto !important;
+    max-height: none !important;
+    padding-bottom: 2px;
 }
 
 .mac-nc-notif-top {
@@ -1466,4 +1476,244 @@
     font-size: 17px;
     font-weight: 500;
     color: #ffffff;
+}
+
+/* ==============================================================================
+ * macOS Widget Gallery / Selector de Widgets
+ * ============================================================================== */
+
+.mac-nc-edit-widgets-btn {
+    margin: 14px 0 20px 0;
+    padding: 11px 22px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: #ffffff;
+    width: 350px;
+    min-width: 350px;
+    max-width: 350px;
+}
+
+.mac-nc-edit-widgets-btn:hover {
+    background-color: rgba(255, 255, 255, 0.20);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.mac-nc-edit-widgets-icon {
+    icon-size: 16px;
+    margin-right: 8px;
+    color: #ffffff;
+}
+
+.mac-nc-edit-widgets-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-wg-overlay {
+    background-color: rgba(0, 0, 0, 0.40);
+}
+
+.mac-wg-dialog,
+.mac-wg-modal {
+    background-color: rgba(26, 28, 36, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    padding: 0;
+}
+
+.mac-wg-dialog .modal-dialog-content-box {
+    max-width: none;
+    width: 820px;
+    height: 490px;
+    padding: 0;
+    margin: 0;
+}
+
+.mac-wg-content-layout {
+    padding: 0;
+    margin: 0;
+}
+
+.mac-wg-sidebar {
+    padding: 18px 14px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-top-left-radius: 24px;
+}
+
+.mac-wg-sidebar-header {
+    margin-bottom: 14px;
+    padding: 2px 8px;
+    spacing: 8px;
+}
+
+.mac-wg-title-icon {
+    color: #007aff;
+}
+
+.mac-wg-sidebar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-wg-cat-list {
+    spacing: 4px;
+}
+
+.mac-wg-cat-btn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.mac-wg-cat-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.mac-wg-cat-btn.active {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.mac-wg-cat-btn-box {
+    spacing: 10px;
+}
+
+.mac-wg-cat-icon {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.mac-wg-cat-label {
+    font-size: 12px;
+}
+
+.mac-wg-separator {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.mac-wg-scroll {
+    padding: 16px 20px;
+}
+
+.mac-wg-grid {
+    spacing: 12px;
+}
+
+.mac-wg-blur-warning {
+    background-color: rgba(255, 149, 0, 0.16);
+    border: 1px solid rgba(255, 149, 0, 0.40);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    spacing: 12px;
+}
+
+.mac-wg-warn-icon {
+    color: #ff9f0a;
+}
+
+.mac-wg-warn-label {
+    color: #ffd60a;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mac-wg-item-card {
+    spacing: 16px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mac-wg-item-card:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.mac-wg-item-preview {
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mac-wg-item-preview-icon {
+    color: #ffffff;
+}
+
+.mac-wg-item-info {
+    spacing: 4px;
+}
+
+.mac-wg-item-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-wg-item-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.60);
+}
+
+.mac-wg-item-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 360px;
+}
+
+.mac-wg-action-btn {
+    padding: 6px 14px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mac-wg-action-btn:hover {
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+.mac-wg-action-btn.active {
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+.mac-wg-footer {
+    padding: 10px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(0, 0, 0, 0.20);
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.mac-wg-tip-icon {
+    color: rgba(255, 255, 255, 0.60);
+}
+
+.mac-wg-tip-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.mac-wg-done-btn {
+    padding: 6px 22px;
+    border-radius: 15px;
+    background-color: #007aff;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mac-wg-done-btn:hover {
+    background-color: #0063d1;
 }

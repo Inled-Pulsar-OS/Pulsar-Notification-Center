@@ -16,6 +16,7 @@ import St from 'gi://St';
 import Soup from 'gi://Soup?version=3.0';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { WidgetGallery } from './widgetGallery.js';
 
 const NONE = Gio.DBusCallFlags.NONE;
 const MPRIS_PREFIX = 'org.mpris.MediaPlayer2.';
@@ -589,6 +590,11 @@ class MacOSNotificationCenter {
         // St actor logs "Object ... has been already disposed" on every tick.
         this._dead = true;
         this._stopPolling();
+
+        try {
+            this._widgetGallery?.close();
+            this._widgetGallery = null;
+        } catch (e) {}
 
         try {
             this._pan?.azzera();
@@ -1364,6 +1370,64 @@ class MacOSNotificationCenter {
         this._pannello(this._worldClockCard, 'worldclock');
 
         content.add_child(widgetsBox);
+
+        // Edit Widgets button (macOS style gallery launcher)
+        const editWidgetsBtn = new St.Button({
+            style_class: 'mac-nc-edit-widgets-btn',
+            can_focus: true,
+            reactive: true,
+            x_expand: true,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        const editWidgetsBox = new St.BoxLayout({
+            orientation: Clutter.Orientation.HORIZONTAL,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        const editWidgetsIcon = new St.Icon({
+            icon_name: 'view-app-grid-symbolic',
+            style_class: 'mac-nc-edit-widgets-icon',
+            icon_size: 16,
+        });
+        let isEsLocale = false;
+        try {
+            const names = GLib.get_language_names();
+            for (const name of names) {
+                if (name && name.toLowerCase().startsWith('es')) {
+                    isEsLocale = true;
+                    break;
+                }
+            }
+        } catch (e) {}
+
+        const editWidgetsLabel = new St.Label({
+            text: isEsLocale ? 'Editar widgets...' : 'Edit Widgets...',
+            style_class: 'mac-nc-edit-widgets-label',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        editWidgetsBox.add_child(editWidgetsIcon);
+        editWidgetsBox.add_child(editWidgetsLabel);
+        editWidgetsBtn.set_child(editWidgetsBox);
+
+        editWidgetsBtn.connect('clicked', () => {
+            try {
+                this._dateMenu?.menu?.close();
+            } catch (e) {}
+
+            GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
+                try {
+                    if (!this._widgetGallery) {
+                        this._widgetGallery = new WidgetGallery();
+                    }
+                    this._widgetGallery.open();
+                } catch (e) {
+                    console.error('[macos-nc] Failed to open widget gallery: ' + e);
+                }
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+
+        content.add_child(editWidgetsBtn);
         scroll.set_child(content);
         this._root.add_child(scroll);
         this._applyResponsiveScale();
